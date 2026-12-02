@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSCA PF @ Uni Graz — Applicant Toolkit</title>
+<style>
+  :root{
+    --navy:#1a2e4a; --blue:#0e6ba8; --teal:#0a9396; --amber:#ee9b00;
+    --red:#bb3e03; --green:#2d6a4f; --bg:#f4f6f9; --card:#ffffff;
+    --ink:#22303f; --muted:#5c6b7a; --border:#dde4ec;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55;}
+  header{background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:2rem 1rem 1.4rem; text-align:center;}
+  header h1{font-size:1.55rem; font-weight:700;}
+  header p{opacity:.92; margin-top:.35rem; font-size:.95rem;}
+  .deadline-chip{display:inline-block; margin-top:.6rem; background:var(--amber); color:#222; font-weight:700; padding:.3rem .9rem; border-radius:999px; font-size:.88rem;}
+  nav{display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; background:#fff; padding:.6rem; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10;}
+  nav button{border:1px solid var(--border); background:#fff; padding:.5rem 1rem; border-radius:999px; cursor:pointer; font-size:.92rem; color:var(--ink); font-weight:600;}
+  nav button.active{background:var(--blue); border-color:var(--blue); color:#fff;}
+  main{max-width:960px; margin:1.4rem auto 3rem; padding:0 1rem;}
+  section.tab{display:none;}
+  section.tab.active{display:block;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.4rem; margin-bottom:1.1rem;}
+  .card h2{color:var(--navy); font-size:1.2rem; margin-bottom:.7rem;}
+  .card h3{font-size:1rem; margin:1rem 0 .4rem; color:var(--blue);}
+  .card p, .card li{font-size:.94rem;}
+  .card ul{padding-left:1.2rem; margin:.4rem 0;}
+  .muted{color:var(--muted); font-size:.85rem;}
+  .warn{background:#fff7e6; border-left:4px solid var(--amber); padding:.6rem .9rem; border-radius:0 8px 8px 0; margin:.8rem 0; font-size:.9rem;}
+  .note{background:#e8f4fb; border-left:4px solid var(--blue); padding:.6rem .9rem; border-radius:0 8px 8px 0; margin:.8rem 0; font-size:.9rem;}
+
+  /* timeline */
+  .tl{list-style:none; padding-left:0;}
+  .tl li{position:relative; padding:0 0 1.1rem 2rem; border-left:2px solid var(--border); margin-left:.8rem;}
+  .tl li:last-child{border-left-color:transparent;}
+  .tl li::before{content:''; position:absolute; left:-9px; top:.15rem; width:14px; height:14px; border-radius:50%; background:var(--teal); border:2px solid #fff; box-shadow:0 0 0 2px var(--teal);}
+  .tl li.hard::before{background:var(--red); box-shadow:0 0 0 2px var(--red);}
+  .tl .date{font-weight:700; color:var(--blue); font-size:.9rem;}
+  .tl li.hard .date{color:var(--red);}
+
+  /* eligibility */
+  .q{margin-bottom:.9rem; padding:.8rem 1rem; border:1px solid var(--border); border-radius:10px;}
+  .q p{font-weight:600; margin-bottom:.5rem;}
+  .q label{margin-right:1.2rem; font-size:.92rem; cursor:pointer;}
+  #eligResult{margin-top:1rem; padding:1rem; border-radius:10px; font-weight:700; display:none;}
+  .ok{background:#e7f5ee; color:var(--green); border:1px solid #b7dcc9;}
+  .bad{background:#fdece7; color:var(--red); border:1px solid #f3c4b5;}
+
+  /* budget */
+  .bgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.9rem;}
+  .bfield label{display:block; font-size:.85rem; font-weight:600; margin-bottom:.25rem;}
+  .bfield select,.bfield input{width:100%; padding:.5rem; border:1px solid var(--border); border-radius:8px; font-size:.95rem;}
+  table.budget{width:100%; border-collapse:collapse; margin-top:1rem; font-size:.93rem;}
+  table.budget th, table.budget td{border:1px solid var(--border); padding:.5rem .7rem; text-align:right;}
+  table.budget th:first-child, table.budget td:first-child{text-align:left;}
+  table.budget thead th{background:var(--navy); color:#fff;}
+  table.budget tfoot td{font-weight:700; background:#eef3f8;}
+  table.budget tr.sub td{font-weight:600;}
+
+  /* proposal map */
+  .acc{border:1px solid var(--border); border-radius:10px; margin-bottom:.7rem; overflow:hidden;}
+  .acc>button{width:100%; text-align:left; background:#fff; border:none; padding:.8rem 1rem; font-size:.97rem; font-weight:700; color:var(--navy); cursor:pointer; display:flex; justify-content:space-between; align-items:center;}
+  .acc>button .w{background:var(--teal); color:#fff; border-radius:999px; padding:.15rem .7rem; font-size:.8rem;}
+  .acc .body{display:none; padding:.2rem 1rem 1rem; border-top:1px solid var(--border);}
+  .acc.open .body{display:block;}
+
+  /* checklist */
+  .ck-group{margin-bottom:1.2rem;}
+  .ck-item{display:flex; align-items:flex-start; gap:.6rem; padding:.45rem 0; border-bottom:1px dashed var(--border);}
+  .ck-item input{margin-top:.25rem; transform:scale(1.15); cursor:pointer;}
+  .ck-item label{cursor:pointer; font-size:.94rem;}
+  .ck-item input:checked + label{color:var(--muted); text-decoration:line-through;}
+  .progress-wrap{background:#e6ebf1; border-radius:999px; height:14px; margin:.6rem 0 1rem; overflow:hidden;}
+  .progress-bar{height:100%; background:linear-gradient(90deg,var(--teal),var(--green)); width:0%; transition:width .3s;}
+  footer{max-width:960px; margin:0 auto 2rem; padding:0 1rem; text-align:center;}
+  footer p{font-size:.8rem; color:var(--muted);}
+  a{color:var(--blue);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Marie Skłodowska-Curie Postdoctoral Fellowships</h1>
+  <p>Applicant Toolkit · University of Graz as your host institution</p>
+  <span class="deadline-chip">⏰ Deadline: 9 September 2026, 17:00 Brussels time</span>
+</header>
+
+<nav>
+  <button data-tab="roadmap" class="active">🗓️ Roadmap</button>
+  <button data-tab="eligibility">✅ Eligibility check</button>
+  <button data-tab="budget">💰 Budget calculator</button>
+  <button data-tab="proposal">🗺️ Proposal map</button>
+  <button data-tab="checklist">📋 Checklist</button>
+</nav>
+
+<main>
+
+<!-- ============ ROADMAP ============ -->
+<section class="tab active" id="tab-roadmap">
+  <div class="card">
+    <h2>Your journey from idea to submission</h2>
+    <p class="muted">Red markers are hard deadlines. The free supports are the biggest levers — use them.</p>
+    <ul class="tl">
+      <li><span class="date">Now</span> — Find a mentor at Uni Graz; discuss your project idea. Not sure whom to ask? Write to <a href="mailto:msca@uni-graz.at">msca@uni-graz.at</a> for a suggestion.</li>
+      <li><span class="date">Now</span> — Register at the <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home">Funding &amp; Tenders Portal</a>.</li>
+      <li><span class="date">April/May 2026</span> — Call opens: download the official Part B template, start filling Part A in the portal, draft your CV for Part B2.</li>
+      <li><span class="date">Before June</span> — Outline aim, objectives and methodology on 3–4 pages; try grouping them into work packages; think about secondments or a 6-month non-academic placement.</li>
+      <li><span class="date">16–17 June 2026</span> — <strong>MSCA Workshop in Graz</strong>: experts, national contact points, evaluators. Apply with CV + mentor name to harald.kleinberger-pierer@uni-graz.at (places limited). Participants who submit with Uni Graz get up to €600 travel reimbursed.</li>
+      <li><span class="date">July</span> — Write the full proposal (B1 + B2). Collect feedback from your mentor, colleagues and friends.</li>
+      <li><span class="date">End of August</span> <span class="hard" style="color:var(--red);font-weight:700;">· hard</span> — <strong>Internal PDMS registration</strong> at Uni Graz (via your mentor — separate from the EU submission). Mentor needs a draft + budget table screenshot.</li>
+      <li><span class="date">~August (tbd)</span> — <strong>Free proposal check</strong>: send your mature draft (B1+B2) to Marie.Curie@ffg.at and msca@uni-graz.at. Not proofreading — send a polished draft. Optional AI check (opt-in).</li>
+      <li class="hard"><span class="date">5 September 2026</span> — Target: submit everything. You may resubmit as often as you like; the last version counts.</li>
+      <li class="hard"><span class="date">9 September 2026, 17:00 CET</span> — <strong>Official deadline.</strong> Don't touch the system that day.</li>
+    </ul>
+    <div class="note">💡 Submit early on purpose: your first submission verifies the whole pipeline works. Then keep updating until the deadline.</div>
+  </div>
+</section>
+
+<!-- ============ ELIGIBILITY ============ -->
+<section class="tab" id="tab-eligibility">
+  <div class="card">
+    <h2>Am I eligible? — 60-second self-check</h2>
+    <div class="q"><p>1. Will you have successfully defended your PhD by the call deadline (9 September 2026)?</p>
+      <label><input type="radio" name="e1" value="1"> Yes</label>
+      <label><input type="radio" name="e1" value="0"> No / not sure</label></div>
+    <div class="q"><p>2. Do you have a maximum of 8 years' full-time-equivalent research experience after your PhD? (exceptions possible, e.g. career breaks)</p>
+      <label><input type="radio" name="e2" value="1"> Yes</label>
+      <label><input type="radio" name="e2" value="0"> No / not sure</label></div>
+    <div class="q"><p>3. Have you lived or worked in Austria for <strong>no more than 12 months</strong> in the 36 months before the deadline? (the classic mobility rule)</p>
+      <label><input type="radio" name="e3" value="1"> Yes</label>
+      <label><input type="radio" name="e3" value="0"> No / not sure</label></div>
+    <div class="q"><p>4. Do you have (or will you secure) approval of a mentor at the University of Graz?</p>
+      <label><input type="radio" name="e4" value="1"> Yes</label>
+      <label><input type="radio" name="e4" value="0"> No / not sure</label></div>
+    <div class="q"><p>5. Is your project a good fit for both your career development and the strategic interests of the host institute?</p>
+      <label><input type="radio" name="e5" value="1"> Yes</label>
+      <label><input type="radio" name="e5" value="0"> No / not sure</label></div>
+    <button class="btn" id="eligBtn" style="background:var(--blue);color:#fff;border:none;padding:.6rem 1.4rem;border-radius:8px;font-size:.95rem;cursor:pointer;font-weight:700;">Check my eligibility</button>
+    <div id="eligResult"></div>
+    <div class="warn">⚠️ Guidance only — the binding criteria are those of the official call documents in the Funding &amp; Tenders Portal. For a Global Fellowship, the mobility rule applies to the country of the outgoing host.</div>
+  </div>
+</section>
+
+<!-- ============ BUDGET ============ -->
+<section class="tab" id="tab-budget">
+  <div class="card">
+    <h2>Indicative budget calculator (Austria, call 2026)</h2>
+    <p class="muted">Rates per the Uni Graz/FFG coaching-workshop slides for call 2026. Indicative only — the binding budget table is generated in the Funding &amp; Tenders Portal.</p>
+    <div class="bgrid" style="margin-top:1rem;">
+      <div class="bfield"><label>Fellowship duration</label>
+        <select id="bDur"><option value="12">12 months</option><option value="24" selected>24 months</option></select></div>
+      <div class="bfield"><label>Family allowance (eligible if you have a family, regardless of marital status)</label>
+        <select id="bFam"><option value="0">No</option><option value="1">Yes (+€660/month)</option></select></div>
+      <div class="bfield"><label>Non-academic placement (+6 months, extra budget)</label>
+        <select id="bPl"><option value="0">No</option><option value="6">Yes (+6 months)</option></select></div>
+    </div>
+    <table class="budget" id="bTable">
+      <thead><tr><th>Component</th><th>€ / month</th><th>Months</th><th>Subtotal €</th></tr></thead>
+      <tbody>
+        <tr><td>Living allowance (€6,350 × 1.094 CCC)</td><td id="rLiv">—</td><td id="mLiv">—</td><td id="sLiv">—</td></tr>
+        <tr><td>Mobility allowance</td><td>710</td><td id="mMob">—</td><td id="sMob">—</td></tr>
+        <tr id="rowFam"><td>Family allowance</td><td>660</td><td id="mFam">—</td><td id="sFam">—</td></tr>
+        <tr class="sub"><td>Direct costs subtotal</td><td id="rDir">—</td><td></td><td id="sDir">—</td></tr>
+        <tr><td>Institutional contribution (≈25% overhead)</td><td></td><td></td><td id="sInd">—</td></tr>
+      </tbody>
+      <tfoot><tr><td>Estimated total project budget</td><td></td><td></td><td id="sTot">—</td></tr></tfoot>
+    </table>
+    <div class="note">🧮 For a 24-month European Fellowship in Austria this reproduces the workshop's example figures: ≈ €279,000 without and ≈ €299,000 with family allowance. Your own, binding figures are calculated automatically in Part A of the portal application.</div>
+  </div>
+</section>
+
+<!-- ============ PROPOSAL MAP ============ -->
+<section class="tab" id="tab-proposal">
+  <div class="card">
+    <h2>Proposal map — what goes where and what counts</h2>
+    <p class="muted">Weights: Excellence 50% · Impact 30% · Implementation 20%. You need at least 3/5 in every criterion. Use the official template — do not change section titles.</p>
+
+    <div class="acc"><button>Part B1 (max. 10 pages) <span class="w">80% of the score</span></button>
+      <div class="body">
+        <h3>1 · Excellence (50%)</h3>
+        <ul>
+          <li><strong>1.1 Quality &amp; credibility of the research/innovation action</strong> — clear objectives, sound methodology, state of the art, novelty.</li>
+          <li><strong>1.2 Quality of supervision, training and two-way transfer of knowledge</strong> — your tailored training plan (through research / scientific skills / transferable skills; see ResearchComp), what the host learns from you.</li>
+          <li><strong>1.3 Capacity of researcher &amp; participating organisations</strong> — why you are the right person; why Uni Graz (services, fields of excellence, equipment).</li>
+        </ul>
+        <h3>2 · Impact (30%)</h3>
+        <ul>
+          <li>Credible knowledge-transfer pathways, career development, societal/economic impact.</li>
+          <li>Concrete communication, dissemination &amp; exploitation measures (e.g. 7th Faculty, press office, conferences, open access).</li>
+        </ul>
+        <h3>3 · Implementation (20%)</h3>
+        <ul>
+          <li><strong>3.1 Work plan</strong> — coherent work packages with milestones, deliverables, Gantt chart, risk table (risk → likelihood → mitigation).</li>
+          <li><strong>3.2 Quality &amp; capacity of the host(s), hosting arrangements</strong> — infrastructure, mentoring set-up, integration into the group.</li>
+        </ul>
+        <div class="note">Coherence is the buzzword: Sections 1–3 must tell one consistent story. Tips for Section 3: <a href="../20_Proposal-Preparation/11_Implementation-Tips_Section-3_FFG-Call2026.pdf">FFG implementation guide (PDF)</a>.</div>
+      </div></div>
+
+    <div class="acc"><button>Part B2 (no page limit) <span class="w">must fit the story</span></button>
+      <div class="body">
+        <ul>
+          <li><strong>4 · CV of the researcher</strong> — follow the template structure and formal requirements (font, margins).</li>
+          <li><strong>5 · Capacity of participating organisations</strong> — 5.1 template table; describe secondment/placement hosts and co-mentors here (max. ½ page each).</li>
+          <li><strong>6 · Ethics &amp; security</strong> — complete the ethics self-assessment honestly; see the ethics folder for the official how-to.</li>
+          <li><strong>7 · Data management</strong> — DMP template &amp; Uni Graz library support available.</li>
+          <li><strong>8 · Environmental considerations (MSCA Green Charter)</strong> — dedicated section; mention best-effort commitments.</li>
+          <li><strong>9 · Global Fellowships only</strong> — letter of commitment from the outgoing host.</li>
+        </ul>
+      </div></div>
+
+    <div class="acc"><button>Part A (online in the portal) <span class="w">admin, but start early</span></button>
+      <div class="body">
+        <ul>
+          <li>Title, keywords (they select your evaluators — choose wisely!), abstract, scientific area.</li>
+          <li>Personal data, residence history of the last 5 years.</li>
+          <li>PIC of Uni Graz: <strong>999873188</strong>; for non-academic placements add the placement host's PIC.</li>
+          <li>Add a Research Management contact from Uni Graz to your proposal so the team can double-check formalities (contact: Thomas Russold).</li>
+          <li>Budget table is generated automatically from your inputs.</li>
+        </ul>
+      </div></div>
+
+    <div class="acc"><button>Evaluation &amp; resubmission rules <span class="w">know the game</span></button>
+      <div class="body">
+        <ul>
+          <li>Scored by (at least 3) independent experts; consensus score per criterion; you receive an Evaluation Summary Report (ESR).</li>
+          <li>You need ≥ 3/5 in <em>every</em> section and a competitive overall score.</li>
+          <li><strong>Resubmission rule:</strong> the same proposal scoring &lt; 80% in 2025 must <em>not</em> be resubmitted in 2026. Indicate resubmissions in Part A with the previous proposal number; evaluators may see last year's ESR.</li>
+          <li>Seal of Excellence for unfunded proposals above a threshold — usable for other funding schemes.</li>
+        </ul>
+      </div></div>
+  </div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section class="tab" id="tab-checklist">
+  <div class="card">
+    <h2>Master checklist</h2>
+    <div class="progress-wrap"><div class="progress-bar" id="ckBar"></div></div>
+    <p class="muted" id="ckCount">0 of 0 done · progress is saved in your browser</p>
+    <div id="ckWrap"></div>
+    <button id="ckReset" style="margin-top:.8rem;background:#fff;border:1px solid var(--border);border-radius:8px;padding:.4rem .9rem;cursor:pointer;font-size:.85rem;">Reset checklist</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Prepared for external postdoc applicants to MSCA PF with the University of Graz · Figures indicative, verify against the Funding &amp; Tenders Portal · Contacts: <a href="mailto:msca@uni-graz.at">msca@uni-graz.at</a> · <a href="https://forschungsmanagement.uni-graz.at/en/">Research Management and Service</a></p>
+</footer>
+
+<script>
+/* ---- tabs ---- */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('section.tab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('tab-'+b.dataset.tab).classList.add('active');
+  });
+});
+
+/* ---- eligibility ---- */
+document.getElementById('eligBtn').addEventListener('click',()=>{
+  let allYes=true, answered=true, firstNo=null;
+  for(let i=1;i<=5;i++){
+    const v=document.querySelector('input[name="e'+i+'"]:checked');
+    if(!v){answered=false;break;}
+    if(v.value==='0'){allYes=false; if(!firstNo) firstNo=i;}
+  }
+  const out=document.getElementById('eligResult');
+  out.style.display='block';
+  if(!answered){out.className='bad';out.textContent='Please answer all 5 questions.';return;}
+  if(allYes){out.className='ok';out.textContent='🎉 All green — you look eligible! Next step: apply for the June workshop and start writing. Read the timeline tab.';}
+  else{out.className='bad';out.textContent='Not all criteria are met yet (question '+firstNo+'). Check the notes: exceptions may apply for the PhD/8-year rule; the mobility rule cannot be waived for Austria; and msca@uni-graz.at can help you find a mentor.';}
+});
+
+/* ---- budget ---- */
+const CCC=1.094, LIV=6350*CCC, MOB=710, FAM=660;
+function calc(){
+  const dur=+document.getElementById('bDur').value, fam=document.getElementById('bFam').value==='1', pl=+document.getElementById('bPl').value;
+  const totM=dur+pl;
+  const sLiv=LIV*dur, sMob=MOB*totM, sFam=fam?FAM*totM:0;
+  const dir=sLiv+sMob+sFam, ind=dir*0.25;
+  document.getElementById('rLiv').textContent=LIV.toFixed(2).replace('.',',');
+  document.getElementById('mLiv').textContent=dur;
+  document.getElementById('sLiv').textContent=sLiv.toLocaleString('de-AT',{maximumFractionDigits:0});
+  document.getElementById('mMob').textContent=totM;
+  document.getElementById('sMob').textContent=sMob.toLocaleString('de-AT',{maximumFractionDigits:0});
+  document.getElementById('rowFam').style.display=fam?'':'none';
+  document.getElementById('mFam').textContent=totM;
+  document.getElementById('sFam').textContent=sFam.toLocaleString('de-AT',{maximumFractionDigits:0});
+  document.getElementById('rDir').textContent=(LIV+MOB+(fam?FAM:0)).toFixed(2).replace('.',',');
+  document.getElementById('sDir').textContent=dir.toLocaleString('de-AT',{maximumFractionDigits:0});
+  document.getElementById('sInd').textContent='≈ '+Math.round(ind).toLocaleString('de-AT');
+  document.getElementById('sTot').textContent='≈ '+Math.round(dir+ind).toLocaleString('de-AT');
+}
+['bDur','bFam','bPl'].forEach(id=>document.getElementById(id).addEventListener('change',calc));
+calc();
+
+/* ---- accordion ---- */
+document.querySelectorAll('.acc>button').forEach(b=>{
+  b.addEventListener('click',()=>b.parentElement.classList.toggle('open'));
+});
+
+/* ---- checklist with localStorage ---- */
+const CK=[
+ ['Before you start',[
+  'Read the MSCA PF in a Nutshell guide',
+  'Pass the eligibility self-check (all 5 questions green)',
+  'Find a mentor at Uni Graz and get their approval',
+  'Register at the EU Funding & Tenders Portal',
+  'Contact msca@uni-graz.at and introduce your project',
+ ]],
+ ['April–May 2026',[
+  'Call opened: download official Part B template',
+  'Start Part A in the portal (incl. PIC 999873188)',
+  'Draft CV according to Part B2 section 4 requirements',
+  'Outline aim, objectives, methodology on 3–4 pages',
+  'Add a Uni Graz Research Management contact to the proposal',
+ ]],
+ ['June 2026',[
+  'Apply for the MSCA workshop (CV + mentor name → H. Kleinberger-Pierer)',
+  'Attend workshop 16–17 June (bring your questions)',
+  'Draft secondment / non-academic placement ideas',
+ ]],
+ ['July–August 2026',[
+  'Write full Part B1 (Excellence, Impact, Implementation)',
+  'Complete Part B2 (CV, host capacity, ethics, Green Charter)',
+  'Complete the ethics self-assessment (see ethics folder)',
+  'Consider a data management plan (Uni Graz library support)',
+  'Get feedback from mentor, colleagues, friends',
+  'End of August: internal PDMS registration via mentor',
+  'Send mature draft for free proposal check (Marie.Curie@ffg.at + msca@uni-graz.at)',
+ ]],
+ ['September 2026',[
+  'First full submission in the portal (verify everything works)',
+  'Check page limits, fonts, margins, page numbering',
+  'Final submission well before 9 Sept, 17:00 Brussels time',
+  'Keep backups of every submitted version',
+ ]],
+];
+const wrap=document.getElementById('ckWrap'), KEY='mscapf-unigraz-checklist';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){state={};}
+function render(){
+  wrap.innerHTML=''; let done=0,total=0;
+  CK.forEach(([g,items])=>{
+    const d=document.createElement('div'); d.className='ck-group';
+    d.innerHTML='<h3>'+g+'</h3>';
+    items.forEach((it,idx)=>{
+      const id=g+'|'+idx; total++;
+      const row=document.createElement('div'); row.className='ck-item';
+      const cb=document.createElement('input'); cb.type='checkbox'; cb.id=id; cb.checked=!!state[id];
+      if(cb.checked) done++;
+      cb.addEventListener('change',()=>{state[id]=cb.checked; localStorage.setItem(KEY,JSON.stringify(state)); update();});
+      const lb=document.createElement('label'); lb.htmlFor=id; lb.textContent=it;
+      row.append(cb,lb); d.appendChild(row);
+    });
+    wrap.appendChild(d);
+  });
+  function update(){
+    done=0; total=0;
+    CK.forEach(([g,items])=>items.forEach((_,idx)=>{total++; const el=document.getElementById(g+'|'+idx); if(el&&el.checked) done++;}));
+    document.getElementById('ckBar').style.width=(total?100*done/total:0)+'%';
+    document.getElementById('ckCount').textContent=done+' of '+total+' done · progress is saved in your browser';
+  }
+  update();
+}
+render();
+document.getElementById('ckReset').addEventListener('click',()=>{state={}; localStorage.removeItem(KEY); render();});
+</script>
+</body>
+</html>

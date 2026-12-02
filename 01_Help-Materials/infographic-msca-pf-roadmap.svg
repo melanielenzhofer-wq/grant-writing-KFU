@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1750" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a2e4a"/><stop offset="1" stop-color="#0e6ba8"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a9396"/><stop offset="1" stop-color="#2d6a4f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="1750" fill="#f4f6f9"/>
+
+  <!-- header -->
+  <rect width="1200" height="230" fill="url(#hdr)"/>
+  <text x="600" y="80" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="700">MSCA Postdoctoral Fellowship</text>
+  <text x="600" y="130" text-anchor="middle" fill="#cfe3f5" font-size="28">Your road to the University of Graz — Call 2026</text>
+  <rect x="360" y="160" width="480" height="46" rx="23" fill="#ee9b00"/>
+  <text x="600" y="190" text-anchor="middle" fill="#222" font-size="22" font-weight="700">Deadline: 9 Sept 2026 · 17:00 Brussels</text>
+
+  <!-- stars strip -->
+  <g fill="#ee9b00" opacity="0.95">
+    <circle cx="70" cy="60" r="6"/><circle cx="100" cy="75" r="4"/><circle cx="1130" cy="65" r="6"/><circle cx="1102" cy="82" r="4"/>
+  </g>
+
+  <!-- PHASE 1 -->
+  <g>
+    <rect x="60" y="280" width="1080" height="200" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <rect x="60" y="280" width="14" height="200" rx="7" fill="#0e6ba8"/>
+    <circle cx="140" cy="380" r="46" fill="#e8f4fb"/>
+    <text x="140" y="372" text-anchor="middle" font-size="34">🧑‍🏫</text>
+    <text x="140" y="408" text-anchor="middle" font-size="15" fill="#5c6b7a">PHASE 1</text>
+    <text x="220" y="340" font-size="26" font-weight="700" fill="#1a2e4a">Find your mentor &amp; check eligibility</text>
+    <text x="220" y="378" font-size="19" fill="#22303f">• PhD defended by Sept 2026 · max. 8 yrs research (FTE) after PhD</text>
+    <text x="220" y="408" font-size="19" fill="#22303f">• ≤ 12 months in Austria in the last 36 months</text>
+    <text x="220" y="438" font-size="19" fill="#0e6ba8" font-weight="600">• No mentor yet? msca@uni-graz.at will help you find one</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M600 490 l-14 20 h28 z" fill="#8fa6bc"/>
+
+  <!-- PHASE 2 -->
+  <g>
+    <rect x="60" y="520" width="1080" height="200" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <rect x="60" y="520" width="14" height="200" rx="7" fill="#0a9396"/>
+    <circle cx="140" cy="620" r="46" fill="#e2f4f4"/>
+    <text x="140" y="612" text-anchor="middle" font-size="34">🗓️</text>
+    <text x="140" y="648" text-anchor="middle" font-size="15" fill="#5c6b7a">PHASE 2</text>
+    <text x="220" y="580" font-size="26" font-weight="700" fill="#1a2e4a">Get ready for the workshop</text>
+    <text x="220" y="618" font-size="19" fill="#22303f">• Register in the EU Funding &amp; Tenders Portal · start Part A</text>
+    <text x="220" y="648" font-size="19" fill="#22303f">• Draft your idea: aim, objectives, methodology (3–4 pages)</text>
+    <text x="220" y="678" font-size="19" fill="#0a9396" font-weight="600">• 16–17 June 2026: MSCA Workshop Graz (apply early!)</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M600 730 l-14 20 h28 z" fill="#8fa6bc"/>
+
+  <!-- PHASE 3 -->
+  <g>
+    <rect x="60" y="760" width="1080" height="200" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <rect x="60" y="760" width="14" height="200" rx="7" fill="#ee9b00"/>
+    <circle cx="140" cy="860" r="46" fill="#fff7e6"/>
+    <text x="140" y="852" text-anchor="middle" font-size="34">✍️</text>
+    <text x="140" y="888" text-anchor="middle" font-size="15" fill="#5c6b7a">PHASE 3</text>
+    <text x="220" y="820" font-size="26" font-weight="700" fill="#1a2e4a">Write the proposal (Part B)</text>
+    <text x="220" y="858" font-size="19" fill="#22303f">• B1 (max 10 pages): Excellence · Impact · Implementation</text>
+    <text x="220" y="888" font-size="19" fill="#22303f">• B2: CV · host capacity · ethics · Green Charter</text>
+    <text x="220" y="918" font-size="19" fill="#ee9b00" font-weight="600">• Use the official template — never change section titles</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M600 970 l-14 20 h28 z" fill="#8fa6bc"/>
+
+  <!-- PHASE 4 -->
+  <g>
+    <rect x="60" y="1000" width="1080" height="200" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <rect x="60" y="1000" width="14" height="200" rx="7" fill="#bb3e03"/>
+    <circle cx="140" cy="1100" r="46" fill="#fdece7"/>
+    <text x="140" y="1092" text-anchor="middle" font-size="34">🔍</text>
+    <text x="140" y="1128" text-anchor="middle" font-size="15" fill="#5c6b7a">PHASE 4</text>
+    <text x="220" y="1060" font-size="26" font-weight="700" fill="#1a2e4a">Free feedback &amp; internal steps</text>
+    <text x="220" y="1098" font-size="19" fill="#22303f">• Free proposal check: mature draft → Marie.Curie@ffg.at + msca@uni-graz.at</text>
+    <text x="220" y="1128" font-size="19" fill="#22303f">• End of August: internal PDMS registration via your mentor</text>
+    <text x="220" y="1158" font-size="19" fill="#bb3e03" font-weight="600">• Submit early to test the system — the last version counts</text>
+  </g>
+
+  <!-- arrow -->
+  <path d="M600 1210 l-14 20 h28 z" fill="#8fa6bc"/>
+
+  <!-- PHASE 5 -->
+  <g>
+    <rect x="60" y="1240" width="1080" height="130" rx="16" fill="url(#flag)"/>
+    <circle cx="140" cy="1305" r="46" fill="#ffffff"/>
+    <text x="140" y="1318" text-anchor="middle" font-size="36">🏁</text>
+    <text x="220" y="1295" font-size="26" font-weight="700" fill="#ffffff">Submit &amp; celebrate</text>
+    <text x="220" y="1330" font-size="19" fill="#eaf6f1">• 9 September 2026, 17:00 Brussels time — don't touch the system that day</text>
+  </g>
+
+  <!-- FACTS panel -->
+  <g>
+    <rect x="60" y="1410" width="520" height="290" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <text x="90" y="1455" font-size="22" font-weight="700" fill="#1a2e4a">💰 Indicative budget (AT, 2026)</text>
+    <text x="90" y="1495" font-size="18" fill="#22303f">Living allowance ≈ €6,947 / month</text>
+    <text x="90" y="1525" font-size="18" fill="#22303f">Mobility allowance €710 / month</text>
+    <text x="90" y="1555" font-size="18" fill="#22303f">Family allowance €660 / month</text>
+    <text x="90" y="1600" font-size="18" fill="#0e6ba8" font-weight="600">24 months ≈ €279k (+€20k with family)</text>
+    <text x="90" y="1650" font-size="14" fill="#5c6b7a">Figures per FFG/Uni Graz coaching slides —</text>
+    <text x="90" y="1670" font-size="14" fill="#5c6b7a">verify in the F&amp;T Portal budget table.</text>
+  </g>
+
+  <g>
+    <rect x="620" y="1410" width="520" height="290" rx="16" fill="#ffffff" stroke="#dde4ec"/>
+    <text x="650" y="1455" font-size="22" font-weight="700" fill="#1a2e4a">⚖️ Evaluation</text>
+    <rect x="650" y="1480" width="360" height="34" rx="8" fill="#0e6ba8"/><text x="662" y="1503" font-size="17" fill="#fff">Excellence — 50%</text>
+    <rect x="650" y="1524" width="216" height="34" rx="8" fill="#0a9396"/><text x="662" y="1547" font-size="17" fill="#fff">Impact — 30%</text>
+    <rect x="650" y="1568" width="144" height="34" rx="8" fill="#ee9b00"/><text x="662" y="1591" font-size="17" fill="#fff">Impl. — 20%</text>
+    <text x="650" y="1640" font-size="17" fill="#22303f">≥ 3/5 in every criterion required</text>
+    <text x="650" y="1670" font-size="14" fill="#5c6b7a">Resubmission rule: &lt;80% score in 2025 → no 2026 resubmission</text>
+  </g>
+
+  <!-- footer -->
+  <text x="600" y="1740" text-anchor="middle" font-size="15" fill="#5c6b7a">msca@uni-graz.at · Research Management and Service · PIC 999873188 · forschungsfonds.uni-graz.at</text>
+</svg>
